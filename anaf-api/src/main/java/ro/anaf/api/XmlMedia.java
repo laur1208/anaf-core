@@ -1,0 +1,38 @@
+package ro.anaf.api;
+
+import java.util.HashMap;
+import java.util.LinkedHashMap;
+import java.util.Map;
+
+public record XmlMedia(
+        String tag,
+        Map<String, String> attrs
+) implements Media {
+
+    public XmlMedia (final String tag) {
+        this(tag, new HashMap<>());
+    }
+
+    @Override
+    public Media with(final String key, final String value) {
+        final Map<String, String> attributes = new LinkedHashMap<>(this.attrs);
+        attributes.put(key, value);
+        return new XmlMedia(tag, attributes);
+    }
+
+    @Override
+    public Media with(final Media media) {
+        final StringBuilder xml =  new StringBuilder();
+        return null;
+    }
+
+    @Override
+    public String value() {
+        final StringBuilder xml = new StringBuilder("<").append(tag).append(" ");
+        for(final Map.Entry<String, String> entry : this.attrs.entrySet()) {
+            xml.append(entry.getKey()).append("=\"").append(entry.getValue()).append("\" ");
+        }
+        return xml.append("</").append(tag).append(">").toString();
+    }
+
+}
