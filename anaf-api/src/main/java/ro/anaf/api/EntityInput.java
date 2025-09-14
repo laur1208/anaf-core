@@ -1,5 +1,18 @@
 package ro.anaf.api;
 
+/**
+ * Entity input data structure.
+ *
+ * @since 0.0.1
+ * 
+ * @param check      Check flag (1 or 0).
+ * @param name       Name of the entity.
+ * @param cui        Unique identifier (CUI) of the entity.
+ * @param account    Account number of the entity.
+ * @param percentage Percentage value associated with the entity.
+ * @param years      Validity period in years.
+ * @param agreement  Agreement flag (1 or 0), defaults to 0 if not provided.
+ */
 public record EntityInput(
         Integer check,
         String name,
@@ -10,6 +23,16 @@ public record EntityInput(
         Integer agreement
 ) implements Entity {
 
+    /**
+     * Constructor with default agreement value of 0.
+     *
+     * @param check      Check flag (1 or 0).
+     * @param name       Name of the entity.
+     * @param cui        Unique identifier (CUI) of the entity.
+     * @param account    Account number of the entity.
+     * @param percentage Percentage value associated with the entity.
+     * @param years      Validity period in years.
+     */
     public EntityInput(
             final Integer check,
             final String name,

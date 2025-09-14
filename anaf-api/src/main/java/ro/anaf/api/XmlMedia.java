@@ -4,11 +4,24 @@ import java.util.HashMap;
 import java.util.LinkedHashMap;
 import java.util.Map;
 
+/**
+ * XML media implementation.
+ * 
+ * @since 0.0.1
+ * 
+ * @param tag   XML tag name
+ * @param attrs XML attributes
+ */
 public record XmlMedia(
         String tag,
         Map<String, String> attrs
 ) implements Media {
 
+    /**
+     * Primary constructor.
+     * 
+     * @param tag XML tag name
+     */
     public XmlMedia (final String tag) {
         this(tag, new HashMap<>());
     }

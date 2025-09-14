@@ -5,6 +5,12 @@ import java.util.concurrent.atomic.AtomicReference;
 import java.util.function.Supplier;
 import java.util.stream.Stream;
 
+/**
+ * Implementation of contributors details. Contributors acts as a collection of
+ * {@link Contributor} instances.
+ * 
+ * @since 0.0.1
+ */
 public record StoredContributors(
         Supplier<Stream<Contributor>> beneficiaries
 ) implements Contributors {
@@ -26,7 +32,7 @@ public record StoredContributors(
 
     @Override
     public String xml() {
-        AtomicReference<String> xml = new AtomicReference<>("");
+        final AtomicReference<String> xml = new AtomicReference<>("");
         this.beneficiaries.get().forEach(contributor -> xml.set(xml + contributor.xml()));
         return xml.get();
     }

@@ -1,5 +1,10 @@
 package ro.anaf.api;
 
+/**
+ * Stored contributor details.
+ * 
+ * @since 0.0.1
+ */
 public record StoredContributor(
         String lastName,
         String firstName,
