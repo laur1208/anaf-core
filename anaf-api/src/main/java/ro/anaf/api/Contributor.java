@@ -71,10 +71,11 @@ public interface Contributor {
     Entity entity();
 
     /**
-     * XML representation of the contributor.
-     * 
-     * @return String XML representation
+     * Print the representation of the contributor with a specific media type.
+     *
+     * @param media Media media
+     * @return String
      */
-    String xml();
+    String printTo(final Media media);
 
 }

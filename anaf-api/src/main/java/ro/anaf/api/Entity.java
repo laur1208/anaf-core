@@ -57,10 +57,11 @@ public interface Entity {
     Integer agreement();
 
     /**
-     * XML representation of the entity.
-     * 
-     * @return String XML
+     * Print the representation of the entity with a specific media type.
+     *
+     * @param media Media media
+     * @return String
      */
-    String xml();
+    String printTo(final Media media);
 
 }

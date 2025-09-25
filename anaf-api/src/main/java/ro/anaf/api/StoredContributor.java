@@ -2,7 +2,7 @@ package ro.anaf.api;
 
 /**
  * Stored contributor details.
- * 
+ *
  * @since 0.0.1
  */
 public record StoredContributor(
@@ -16,9 +16,10 @@ public record StoredContributor(
         Integer position,
         Entity entity
 ) implements Contributor {
+
     @Override
-    public String xml() {
-        return new XmlMedia("declaratie230")
+    public String printTo(final Media media) {
+        return media.nest("declaratie230")
                 .with("nume_c", this.lastName)
                 .with("initiala_c", this.fatherInitial)
                 .with("prenume_c", this.lastName)
@@ -27,7 +28,8 @@ public record StoredContributor(
                 .with("email_c", this.email)
                 .with("cif_c", this.cnp)
                 .with("nr_poz", this.position.toString())
-                .with("bursa_entit", entity.xml())
+                .nest("bursa_entit")
+                .with(entity.printTo(media))
                 .value();
     }
 }

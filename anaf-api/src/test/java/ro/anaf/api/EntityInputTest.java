@@ -19,7 +19,9 @@ class EntityInputTest {
 
     @Test
     void xml() {
-        assertEquals("<bursa_entit bifa_entitate=\"1\" den_entitate=\"Firma mea\" cif_entitate=\"1234\" cont_entitate=\"ROBTRL01\" procent=\"3.4\" valabilitate_distribuire=\"2\" acord=\"0\" </bursa_entit>", entity.xml());
+        System.out.println(entity.printTo(new ToXml("bursa_entit")));
+        assertEquals("<bursa_entit bifa_entitate=\"1\" den_entitate=\"Firma mea\" cif_entitate=\"1234\" cont_entitate=\"ROBTRL01\" procent=\"3.4\" valabilitate_distribuire=\"2\" acord=\"0\" </bursa_entit>",
+                entity.printTo(new ToXml("bursa_entit")));
     }
 
     @Test

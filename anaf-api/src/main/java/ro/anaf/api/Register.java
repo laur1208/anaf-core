@@ -59,10 +59,11 @@ public interface Register {
     Contributors beneficiaries();
 
     /**
-     * Register printed as xml
+     * Print the representation of the register with a specific media type.
      *
-     * @return String xml
+     * @param media Media media
+     * @return String
      */
-    String xml();
+    String printTo(final Media media);
 
 }

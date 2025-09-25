@@ -3,6 +3,7 @@ package ro.anaf.api;
 import org.junit.jupiter.api.Test;
 
 import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.function.Supplier;
@@ -14,7 +15,7 @@ import static org.mockito.Mockito.when;
 class StoredRegisterTest {
 
     @Test
-    void printXml(){
+    void printXml() {
         final Storage storage = mock(Storage.class);
 
         final Register register = new StoredRegister(
@@ -57,9 +58,13 @@ class StoredRegisterTest {
         final List<Contributor> contributorList = new ArrayList<>();
         contributorList.add(contributor);
         when(all.iterator()).thenReturn(contributorList.iterator());
-        System.out.println(all.xml());
+        //System.out.println(all.xml());
 
-        System.out.println(register.xml());
+        System.out.println(
+                register.printTo(
+                        new ToXml()
+                )
+        );
     }
 
 }

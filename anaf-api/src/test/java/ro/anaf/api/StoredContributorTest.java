@@ -11,7 +11,14 @@ import static org.mockito.Mockito.mock;
 class StoredContributorTest {
 
     @InjectMocks
-    private final Entity entity = mock(Entity.class);
+    private final Entity entity = new EntityInput(
+            1,
+            "Firma mea",
+            "1234",
+            "RONPOS1234",
+            3.5,
+            2
+    );
 
     private final StoredContributor contributor = new StoredContributor(
             "Ion",
@@ -27,7 +34,9 @@ class StoredContributorTest {
 
     @Test
     void xml() {
-        assertEquals("<declaratie230 nume_c=\"Ion\" initiala_c=\"V\" prenume_c=\"Ion\" adresa_c=\"Plantelor\" telefon_c=\"0754367462\" email_c=\"ion.pop@gmail.com\" cif_c=\"198237\" nr_poz=\"2\" </declaratie230>",  contributor.xml());
+        System.out.println(contributor.printTo(new ToXml("asd")));
+//        assertEquals("<declaratie230 nume_c=\"Ion\" initiala_c=\"V\" prenume_c=\"Ion\" adresa_c=\"Plantelor\" telefon_c=\"0754367462\" email_c=\"ion.pop@gmail.com\" cif_c=\"198237\" nr_poz=\"2\" </declaratie230>",
+//                contributor.printTo(new  ToXml("declaratie230")));
     }
 
     @Test

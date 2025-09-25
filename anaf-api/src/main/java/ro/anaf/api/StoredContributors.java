@@ -33,7 +33,7 @@ public record StoredContributors(
     @Override
     public String xml() {
         final AtomicReference<String> xml = new AtomicReference<>("");
-        this.beneficiaries.get().forEach(contributor -> xml.set(xml + contributor.xml()));
+        this.beneficiaries.get().forEach(contributor -> xml.set(xml + contributor.printTo(new ToXml("declaratie230"))));
         return xml.get();
     }
 }

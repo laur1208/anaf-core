@@ -8,6 +8,14 @@ package ro.anaf.api;
 public interface Media {
 
     /**
+     * Adds the body to the media.
+     *
+     * @param body String body
+     * @return the updated Media instance
+     */
+    Media with(final String body);
+
+    /**
      * Adds a key-value pair to the media type.
      *
      * @param key   the key of the media type
@@ -17,12 +25,12 @@ public interface Media {
     Media with(final String key, final String value);
 
     /**
-     * Merges another Media instance into this one.
+     * Nest another media to the current one
      *
-     * @param media the Media instance to merge
+     * @param head Head of the chile nest
      * @return the updated Media instance
      */
-    Media with(final Media media);
+    Media nest(final String head);
 
     /**
      * Retrieves the key of the media type.

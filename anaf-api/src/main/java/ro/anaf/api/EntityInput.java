@@ -45,9 +45,8 @@ public record EntityInput(
     }
 
     @Override
-    public String xml() {
-        return new XmlMedia("bursa_entit")
-                .with("bifa_entitate", this.check.toString())
+    public String printTo(final Media media) {
+        return media.with("bifa_entitate", this.check.toString())
                 .with("den_entitate", this.name)
                 .with("cif_entitate", this.cui)
                 .with("cont_entitate", this.account)

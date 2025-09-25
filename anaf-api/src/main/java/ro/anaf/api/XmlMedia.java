@@ -8,7 +8,7 @@ import java.util.Map;
  * XML media implementation.
  * 
  * @since 0.0.1
- * 
+ *
  * @param tag   XML tag name
  * @param attrs XML attributes
  */
@@ -27,6 +27,11 @@ public record XmlMedia(
     }
 
     @Override
+    public Media with(String head) {
+        return null;
+    }
+
+    @Override
     public Media with(final String key, final String value) {
         final Map<String, String> attributes = new LinkedHashMap<>(this.attrs);
         attributes.put(key, value);
@@ -34,8 +39,7 @@ public record XmlMedia(
     }
 
     @Override
-    public Media with(final Media media) {
-        final StringBuilder xml =  new StringBuilder();
+    public Media nest(String head) {
         return null;
     }
 
